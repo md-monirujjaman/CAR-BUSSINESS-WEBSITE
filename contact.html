@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - NIRVANA AUTO HUB | Premium & Electric Vehicles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap');
+
+        :root {
+            --primary: #00f5d4;
+            --dark: #0a0a0f;
+            --glass: rgba(20, 20, 30, 0.65);
+            --border: rgba(0, 245, 212, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--dark);
+            color: #f8f9fa;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .neon-glow {
+            text-shadow: 0 0 15px rgba(0,245,212,0.4), 0 0 30px rgba(0,245,212,0.2);
+        }
+
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px -10px rgba(0,245,212,0.18);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(0,245,212,0.15);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3.8rem !important; }
+            .text-8xl { font-size: 4.8rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00f5d4] to-[#00c4aa] flex items-center justify-center font-orbitron font-bold text-3xl text-black shadow-lg group-hover:scale-110 transition">
+                        N
+                    </div>
+                    <span class="text-3xl font-orbitron font-bold tracking-tight neon-glow">NIRVANA</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-10 text-base font-medium">
+                    <a href="index.html"     class="hover:text-[var(--primary)] transition">Home</a>
+                    <a href="models.html"    class="hover:text-[var(--primary)] transition">Models</a>
+                    <a href="about.html"     class="hover:text-[var(--primary)] transition">About</a>
+                    <a href="contact.html"   class="hover:text-[var(--primary)] text-[var(--primary)] transition">Contact</a>
+                </div>
+ <a href="test-drive.html" class="hidden md:block bg-[var(--primary)] text-black px-8 py-3.5 rounded-full font-semibold hover:bg-[#00d9bb] hover:shadow-xl hover:shadow-[var(--primary)]/30 transition-all duration-300">
+                        Book Test Drive
+                    </a>
+
+                <button id="mobile-btn" class="md:hidden text-3xl text-white">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-t border-white/10 py-8">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col gap-6 text-lg font-medium">
+                <a href="index.html"     class="hover:text-[var(--primary)]">Home</a>
+                <a href="models.html"    class="hover:text-[var(--primary)]">Models</a>
+                <a href="about.html"     class="hover:text-[var(--primary)]">About</a>
+                <a href="contact.html"   class="hover:text-[var(--primary)] text-[var(--primary)]">Contact</a>
+                <a href="test-drive.html" class="hover:text-[var(--primary)] ]">
+                        Book Test Drive
+                    </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="pt-40 pb-32 relative overflow-hidden text-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-black via-[#00f5d4]/5 to-black pointer-events-none"></div>
+        
+        <div class="relative max-w-6xl mx-auto px-6">
+            <h1 class="text-6xl md:text-8xl font-orbitron font-bold tracking-tight neon-glow leading-none mb-6">
+                Let's Connect
+            </h1>
+            <p class="text-xl md:text-3xl text-gray-300 font-light max-w-3xl mx-auto">
+                Our team is ready to assist you in finding the perfect vehicle — whether it's electric performance or timeless luxury.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTACT CONTENT -->
+    <section class="pb-24 md:pb-32 max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
+            <!-- Left: Info -->
+            <div class="space-y-16 fade-up">
+                <div>
+                    <h3 class="text-4xl md:text-5xl font-orbitron font-bold neon-glow mb-8">Visit Our Showroom</h3>
+                    <p class="text-xl leading-relaxed text-gray-300">
+                        NIRVANA AUTO HUB<br>
+                        123 Dream Road, Phultala<br>
+                        Khulna Division, Bangladesh<br><br>
+                        <span class="text-[var(--primary)] font-medium">Open Daily: 10:00 AM – 8:00 PM</span>
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-4xl md:text-5xl font-orbitron font-bold neon-glow mb-8">Get in Touch</h3>
+                    <div class="space-y-6 text-xl text-gray-300">
+                        <p><i class="fas fa-phone mr-4 text-[var(--primary)]"></i> +880 1711 222 333</p>
+                        <p><i class="fas fa-envelope mr-4 text-[var(--primary)]"></i> info@nirvanaautohub.com</p>
+                        <p><i class="fab fa-whatsapp mr-4 text-[var(--primary)]"></i> +880 1711 222 333 (WhatsApp)</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-4xl md:text-5xl font-orbitron font-bold neon-glow mb-8">Social</h3>
+                    <div class="flex gap-8 text-4xl text-gray-400">
+                        <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Form -->
+            <div class="glass rounded-3xl p-8 md:p-12 fade-up" style="animation-delay: 0.3s;">
+                <h2 class="text-4xl md:text-5xl font-orbitron font-bold neon-glow mb-10">Send Message</h2>
+                
+                <form class="space-y-7">
+                    <input 
+                        type="text" 
+                        placeholder="Full Name" 
+                        class="w-full p-5 bg-white/5 border border-white/15 rounded-2xl text-lg placeholder-gray-500 focus:border-[var(--primary)] transition"
+                        required
+                    >
+                    <input 
+                        type="email" 
+                        placeholder="Email Address" 
+                        class="w-full p-5 bg-white/5 border border-white/15 rounded-2xl text-lg placeholder-gray-500 focus:border-[var(--primary)] transition"
+                        required
+                    >
+                    <input 
+                        type="tel" 
+                        placeholder="Phone Number" 
+                        class="w-full p-5 bg-white/5 border border-white/15 rounded-2xl text-lg placeholder-gray-500 focus:border-[var(--primary)] transition"
+                        required
+                    >
+                    <textarea 
+                        rows="5" 
+                        placeholder="Tell us about your dream car or any questions..." 
+                        class="w-full p-5 bg-white/5 border border-white/15 rounded-2xl text-lg placeholder-gray-500 focus:border-[var(--primary)] transition resize-none"
+                    ></textarea>
+
+                    <button 
+                        type="submit" 
+                        class="w-full py-6 bg-[var(--primary)] text-black text-xl font-semibold rounded-full hover:bg-[#00d9bb] hover:shadow-2xl hover:shadow-[var(--primary)]/30 transition-all duration-300 mt-4"
+                    >
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="py-20 md:py-24 bg-black/50 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-4xl md:text-5xl font-orbitron font-bold neon-glow mb-12">Find Our Location</h3>
+            
+            <div class="glass rounded-3xl overflow-hidden aspect-video max-w-5xl mx-auto shadow-2xl">
+                <!-- Replace src with your real Google Maps embed code -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.123456789!2d89.3666667!3d22.7166667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDQzJzAwLjAiTiA4OcKwMjInMDAuMCJF!5e0!3m2!1sen!2sbd!4v1690000000000!5m2!1sen!2sbd" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <p class="mt-8 text-gray-400 text-lg">
+                Phultala, Khulna Division, Bangladesh
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-white/5 py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00f5d4] to-[#00c4aa] flex items-center justify-center font-orbitron font-bold text-2xl text-black">N</div>
+                    <span class="text-2xl font-orbitron font-bold neon-glow">NIRVANA</span>
+                </div>
+                <p class="text-gray-400">Bangladesh's premier destination for premium electric & luxury vehicles.</p>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-gray-400">
+                    <li><a href="models.html" class="hover:text-[var(--primary)] transition">All Models</a></li>
+                    <li><a href="about.html" class="hover:text-[var(--primary)] transition">About Us</a></li>
+                    <li><a href="contact.html" class="hover:text-[var(--primary)] transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-6">Contact</h4>
+                <ul class="space-y-3 text-gray-400">
+                    <li>Phultala, Khulna Division</li>
+                    <li>+880 1711 222 333</li>
+                    <li>info@nirvanaautohub.com</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-6">Follow Us</h4>
+                <div class="flex gap-6 text-2xl text-gray-400">
+                    <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center text-gray-500 text-sm mt-12 border-t border-white/5 pt-8">
+            © 2026 NIRVANA AUTO HUB. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-btn')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Fade-up animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Book test drive prompt
+        window.bookTestDrive = function() {
+            const name = prompt("আপনার নাম দিন:");
+            if (name) {
+                alert(`ধন্যবাদ ${name}! আমাদের টিম খুব শীঘ্রই আপনার সাথে যোগাযোগ করবে টেস্ট ড্রাইভের জন্য। 🚗⚡`);
+            }
+        };
+    </script>
+</body>
+</html>

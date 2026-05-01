@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - NIRVANA AUTO HUB | Premium & Electric Vehicles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap');
+
+        :root {
+            --primary: #00f5d4;
+            --dark: #0a0a0f;
+            --glass: rgba(20, 20, 30, 0.65);
+            --border: rgba(0, 245, 212, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--dark);
+            color: #f8f9fa;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .neon-glow {
+            text-shadow: 0 0 15px rgba(0,245,212,0.4), 0 0 30px rgba(0,245,212,0.2);
+        }
+
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px -10px rgba(0,245,212,0.2);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .team-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 9999px;
+            border: 3px solid rgba(0,245,212,0.2);
+            transition: all 0.5s;
+        }
+
+        .team-img:hover {
+            transform: scale(1.08);
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3.8rem !important; }
+            .text-8xl { font-size: 4.8rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR (aligned with upgraded index.html) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00f5d4] to-[#00c4aa] flex items-center justify-center font-orbitron font-bold text-3xl text-black shadow-lg group-hover:scale-110 transition">
+                        N
+                    </div>
+                    <span class="text-3xl font-orbitron font-bold tracking-tight neon-glow">NIRVANA</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-10 text-base font-medium">
+                    <a href="index.html"     class="hover:text-[var(--primary)] transition">Home</a>
+                    <a href="models.html"    class="hover:text-[var(--primary)] transition">Models</a>
+                    <a href="about.html"     class="hover:text-[var(--primary)] text-[var(--primary)] transition">About</a>
+                    <a href="contact.html"   class="hover:text-[var(--primary)] transition">Contact</a>
+                </div>
+
+                <a href="test-drive.html" class="hidden md:block bg-[var(--primary)] text-black px-8 py-3.5 rounded-full font-semibold hover:bg-[#00d9bb] hover:shadow-xl hover:shadow-[var(--primary)]/30 transition-all duration-300">
+                        Book Test Drive
+                    </a>
+
+                <button id="mobile-btn" class="md:hidden text-3xl text-white">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-t border-white/10 py-8">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col gap-6 text-lg font-medium">
+                <a href="index.html"     class="hover:text-[var(--primary)]">Home</a>
+                <a href="models.html"    class="hover:text-[var(--primary)]">Models</a>
+                <a href="about.html"     class="hover:text-[var(--primary)] text-[var(--primary)]">About</a>
+                <a href="contact.html"   class="hover:text-[var(--primary)]">Contact</a>
+                 <a href="test-drive.html" class="hover:text-[var(--primary)]" >
+                        Book Test Drive
+                    </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="pt-40 pb-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-black via-[#00f5d4]/5 to-black pointer-events-none"></div>
+        
+        <div class="relative max-w-6xl mx-auto px-6 text-center">
+            <h1 class="text-6xl md:text-8xl font-orbitron font-bold tracking-tight neon-glow leading-none mb-8">
+                Crafting Tomorrow's<br>Driving Legacy
+            </h1>
+            <p class="text-xl md:text-3xl text-gray-300 max-w-4xl mx-auto font-light">
+                Bangladesh's premier destination for premium, electric, and performance vehicles — where innovation meets uncompromising luxury.
+            </p>
+        </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="py-24 md:py-32 max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+            <div class="space-y-10 fade-up">
+                <h2 class="text-5xl md:text-6xl font-orbitron font-bold neon-glow">Our Story</h2>
+                <div class="space-y-8 text-lg md:text-xl leading-relaxed text-gray-300">
+                    <p>
+                        Established in 2023 in the heart of Phultala, Khulna, NIRVANA AUTO HUB was born from a clear vision: to redefine automotive excellence in Bangladesh by introducing the world's most advanced, sustainable, and exhilarating vehicles.
+                    </p>
+                    <p>
+                        We started as a passionate local venture focused on electric mobility and have grown into the region's leading premium multi-brand dealership — proudly representing global icons including Tesla, BMW, Mercedes-Benz, Audi, Porsche, Lucid, BYD, and our exclusive Nirvana curated editions.
+                    </p>
+                    <p class="font-medium text-[var(--primary)]">
+                        Today, we continue to lead with integrity, innovation, and an unwavering commitment to our clients.
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative fade-up" style="animation-delay: 0.3s;">
+                <div class="glass rounded-3xl p-10 md:p-14 text-center">
+                    <div class="text-7xl md:text-8xl font-orbitron font-bold text-[var(--primary)] mb-6">2023</div>
+                    <p class="text-2xl md:text-3xl font-semibold">Founded in Khulna</p>
+                    <p class="mt-4 text-gray-400">A new chapter in Bangladesh's premium automotive journey</p>
+                </div>
+                <div class="absolute -inset-8 bg-gradient-to-br from-[#00f5d4]/10 to-transparent rounded-full blur-3xl opacity-40 -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE VALUES -->
+    <section class="py-24 bg-black/40 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl md:text-6xl font-orbitron font-bold text-center neon-glow mb-20">Our Core Values</h2>
+            
+            <div class="grid md:grid-cols-3 gap-10 lg:gap-14">
+                <div class="glass rounded-3xl p-10 text-center fade-up">
+                    <div class="text-7xl mb-8">⚡</div>
+                    <h3 class="text-3xl font-semibold mb-6">Innovation</h3>
+                    <p class="text-lg opacity-90">Pioneering the future of mobility with cutting-edge electric and performance technologies.</p>
+                </div>
+                
+                <div class="glass rounded-3xl p-10 text-center fade-up" style="animation-delay: 0.2s;">
+                    <div class="text-7xl mb-8">✨</div>
+                    <h3 class="text-3xl font-semibold mb-6">Excellence</h3>
+                    <p class="text-lg opacity-90">Delivering unmatched quality, precision craftsmanship, and personalized service.</p>
+                </div>
+                
+                <div class="glass rounded-3xl p-10 text-center fade-up" style="animation-delay: 0.4s;">
+                    <div class="text-7xl mb-8">🌱</div>
+                    <h3 class="text-3xl font-semibold mb-6">Sustainability</h3>
+                    <p class="text-lg opacity-90">Championing cleaner, smarter mobility for a responsible and beautiful tomorrow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR TEAM -->
+    <section class="py-24 md:py-32 max-w-7xl mx-auto px-6">
+        <h2 class="text-5xl md:text-6xl font-orbitron font-bold text-center neon-glow mb-20">Our Leadership Team</h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+            <div class="fade-up">
+                <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=400" alt="Rahim Khan" class="team-img mx-auto mb-6">
+                <h4 class="text-2xl font-semibold mb-2">Rahim Khan</h4>
+                <p class="text-[var(--primary)] font-medium">Founder & CEO</p>
+            </div>
+            
+            <div class="fade-up" style="animation-delay: 0.1s;">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400" alt="Ayesha Rahman" class="team-img mx-auto mb-6">
+                <h4 class="text-2xl font-semibold mb-2">Ayesha Rahman</h4>
+                <p class="text-[var(--primary)] font-medium">Chief Operating Officer</p>
+            </div>
+            
+            <div class="fade-up" style="animation-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Samiul Islam" class="team-img mx-auto mb-6">
+                <h4 class="text-2xl font-semibold mb-2">Samiul Islam</h4>
+                <p class="text-[var(--primary)] font-medium">Head of Sales & Acquisitions</p>
+            </div>
+            
+            <div class="fade-up" style="animation-delay: 0.3s;">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" alt="Nadia Akter" class="team-img mx-auto mb-6">
+                <h4 class="text-2xl font-semibold mb-2">Nadia Akter</h4>
+                <p class="text-[var(--primary)] font-medium">Customer Experience Director</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-white/5 py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00f5d4] to-[#00c4aa] flex items-center justify-center font-orbitron font-bold text-2xl text-black">N</div>
+                    <span class="text-2xl font-orbitron font-bold neon-glow">NIRVANA</span>
+                </div>
+                <p class="text-gray-400">Bangladesh's premier destination for premium electric & luxury vehicles.</p>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-gray-400">
+                    <li><a href="models.html" class="hover:text-[var(--primary)] transition">All Models</a></li>
+                    <li><a href="about.html" class="hover:text-[var(--primary)] transition">About Us</a></li>
+                    <li><a href="contact.html" class="hover:text-[var(--primary)] transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-6">Contact</h4>
+                <ul class="space-y-3 text-gray-400">
+                    <li>Phultala, Khulna Division</li>
+                    <li>+880 1711 222 333</li>
+                    <li>info@nirvanaautohub.com</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-6">Follow Us</h4>
+                <div class="flex gap-6 text-2xl text-gray-400">
+                    <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="hover:text-[var(--primary)] transition"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center text-gray-500 text-sm mt-12 border-t border-white/5 pt-8">
+            © 2026 NIRVANA AUTO HUB. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        document.getElementById('mobile-btn')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Fade-up on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Book test drive prompt
+        window.bookTestDrive = function() {
+            const name = prompt("আপনার নাম দিন:");
+            if (name) {
+                alert(`ধন্যবাদ ${name}! আমাদের টিম খুব শীঘ্রই আপনার সাথে যোগাযোগ করবে টেস্ট ড্রাইভের জন্য। 🚗⚡`);
+            }
+        };
+    </script>
+</body>
+</html>

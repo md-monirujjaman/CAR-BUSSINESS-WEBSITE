@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Models - NIRVANA AUTO HUB | Premium & Electric Vehicles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap');
+
+        :root {
+            --primary: #00f5d4;
+            --dark: #0a0a0f;
+            --glass: rgba(20, 20, 30, 0.65);
+            --border: rgba(0, 245, 212, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--dark);
+            color: #f8f9fa;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .neon-glow {
+            text-shadow: 0 0 15px rgba(0,245,212,0.4), 0 0 30px rgba(0,245,212,0.2);
+        }
+
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px -12px rgba(0,245,212,0.25);
+        }
+
+        .car-img {
+            transition: transform 0.7s ease;
+        }
+
+        .glass:hover .car-img {
+            transform: scale(1.08);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.1s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .filter-btn {
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary) !important;
+            color: black !important;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00f5d4] to-[#00c4aa] flex items-center justify-center font-orbitron font-bold text-3xl text-black shadow-lg group-hover:scale-110 transition">
+                        N
+                    </div>
+                    <span class="text-3xl font-orbitron font-bold tracking-tight neon-glow">NIRVANA</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-10 text-base font-medium">
+                    <a href="index.html" class="hover:text-[var(--primary)] transition">Home</a>
+                    <a href="models.html" class="hover:text-[var(--primary)] text-[var(--primary)] transition">Models</a>
+                    <a href="about.html" class="hover:text-[var(--primary)] transition">About</a>
+                    <a href="contact.html" class="hover:text-[var(--primary)] transition">Contact</a>
+                </div>
+
+               <a href="test-drive.html" class="hidden md:block bg-[var(--primary)] text-black px-8 py-3.5 rounded-full font-semibold hover:bg-[#00d9bb] hover:shadow-xl hover:shadow-[var(--primary)]/30 transition-all duration-300">
+                        Book Test Drive
+                    </a>
+
+                <button id="mobile-btn" class="md:hidden text-3xl text-white">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-t border-white/10 py-8">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col gap-6 text-lg font-medium">
+                <a href="index.html" class="hover:text-[var(--primary)]">Home</a>
+                <a href="models.html" class="hover:text-[var(--primary)] text-[var(--primary)]">Models</a>
+                <a href="about.html" class="hover:text-[var(--primary)]">About</a>
+                <a href="contact.html" class="hover:text-[var(--primary)]">Contact</a>
+                 <a href="test-drive.html" class="hover:text-[var(--primary)]">
+                        Book Test Drive
+                    </a>
+
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-24 md:pb-32 max-w-7xl mx-auto px-6">
+        <h1 class="text-5xl md:text-7xl font-orbitron font-bold text-center neon-glow mb-6">Our Full Collection</h1>
+        <p class="text-center text-xl md:text-2xl text-gray-300 mb-16">Discover 50+ premium, luxury & electric vehicles — curated for Bangladesh</p>
+
+        <div class="flex flex-wrap gap-4 justify-center mb-16">
+            <button onclick="filterBrand('all')" class="filter-btn px-8 py-4 bg-white/10 rounded-full text-lg font-medium hover:bg-[var(--primary)] hover:text-black transition active:scale-95">All Models</button>
+            <button onclick="filterBrand('Tesla')" class="filter-btn px-8 py-4 bg-white/10 rounded-full text-lg font-medium hover:bg-[var(--primary)] hover:text-black transition">Tesla</button>
+            <button onclick="filterBrand('BYD')" class="filter-btn px-8 py-4 bg-white/10 rounded-full text-lg font-medium hover:bg-[var(--primary)] hover:text-black transition">BYD</button>
+            <button onclick="filterBrand('BMW')" class="filter-btn px-8 py-4 bg-white/10 rounded-full text-lg font-medium hover:bg-[var(--primary)] hover:text-black transition">BMW</button>
+            <button onclick="filterBrand('Mercedes')" class="filter-btn px-8 py-4 bg-white/10 rounded-full text-lg font-medium hover:bg-[var(--primary)] hover:text-black transition">Mercedes</button>
+            <button onclick="filterBrand('Porsche')" class="filter-btn px-8 py-4 bg-white/10 rounded-full text-lg font-medium hover:bg-[var(--primary)] hover:text-black transition">Porsche</button>
+            <button onclick="filterBrand('Audi')" class="filter-btn px-8 py-4 bg-white/10 rounded-full text-lg font-medium hover:bg-[var(--primary)] hover:text-black transition">Audi</button>
+            <button onclick="filterBrand('Hyundai')" class="filter-btn px-8 py-4 bg-white/10 rounded-full text-lg font-medium hover:bg-[var(--primary)] hover:text-black transition">Hyundai</button>
+        </div>
+
+        <div id="car-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-12">
+            </div>
+    </section>
+
+    <div id="car-modal" class="hidden fixed inset-0 bg-black/95 z-[100] items-center justify-center p-4 overflow-y-auto">
+        <div class="glass max-w-5xl w-full rounded-3xl overflow-hidden relative">
+            <button onclick="closeModal()" class="absolute top-5 right-6 text-5xl text-white/80 hover:text-white z-10">×</button>
+            <img id="modal-image" class="w-full h-80 md:h-96 object-cover" alt="Selected Car">
+            <div class="p-8 md:p-12">
+                <h2 id="modal-title" class="text-4xl md:text-5xl font-orbitron font-bold mb-3 neon-glow"></h2>
+                <p id="modal-brand" class="text-[var(--primary)] text-2xl mb-4"></p>
+                <p id="modal-price" class="text-4xl md:text-5xl font-bold mb-8"></p>
+                <p id="modal-desc" class="text-lg md:text-xl leading-relaxed mb-10 opacity-90"></p>
+                <div id="modal-specs" class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center"></div>
+                <a href="test-drive.html" class="hidden md:block bg-[var(--primary)] text-black px-8 py-3.5 rounded-full font-semibold hover:bg-[#00d9bb] hover:shadow-xl hover:shadow-[var(--primary)]/30 transition-all duration-300">
+                        Book Test Drive
+                    </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-btn')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        // Car data with working High-Quality specific images
+        const cars = [
+            { name: "Tesla Model Y", brand: "Tesla", price: "৳ 68,90,000", image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?q=80&w=1000&auto=format", desc: "The ultimate electric SUV for daily use in Dhaka. Superior range and safety.", range: "533 km", accel: "4.8s", power: "450 hp", drive: "AWD" },
+            { name: "BYD Atto 3", brand: "BYD", price: "৳ 49,90,000", image: "https://images.unsplash.com/photo-1704907101569-42b478330543?q=80&w=1000&auto=format", desc: "Best-selling practical EV crossover. Built with ultra-safe Blade Battery.", range: "420 km", accel: "7.3s", power: "201 hp", drive: "FWD" },
+            { name: "BMW iX xDrive50", brand: "BMW", price: "৳ 1,25,00,000", image: "https://images.unsplash.com/photo-1663013824403-1200230232b7?q=80&w=1000&auto=format", desc: "Luxurious electric SUV with futuristic design and supreme comfort.", range: "630 km", accel: "4.6s", power: "523 hp", drive: "AWD" },
+            { name: "Porsche Taycan 4S", brand: "Porsche", price: "৳ 1,80,00,000", image: "https://images.unsplash.com/photo-1614200024993-21c61309f481?q=80&w=1000&auto=format", desc: "Pure sports car performance meets electric innovation.", range: "464 km", accel: "3.8s", power: "562 hp", drive: "AWD" },
+            { name: "Mercedes EQS Sedan", brand: "Mercedes", price: "৳ 2,40,00,000", image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000&auto=format", desc: "The pinnacle of electric luxury with the massive MBUX Hyperscreen.", range: "770 km", accel: "6.2s", power: "355 hp", drive: "RWD" },
+            { name: "BYD Seal Performance", brand: "BYD", price: "৳ 95,00,000", image: "https://images.unsplash.com/photo-1718041042571-70337c737976?q=80&w=1000&auto=format", desc: "A sleek electric sports sedan that redefines speed and style.", range: "570 km", accel: "3.8s", power: "530 hp", drive: "AWD" },
+            { name: "Audi e-tron GT", brand: "Audi", price: "৳ 1,90,00,000", image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=1000&auto=format", desc: "Masterpiece of design and Quattro electric performance.", range: "488 km", accel: "4.1s", power: "522 hp", drive: "AWD" },
+            { name: "Hyundai Ioniq 5", brand: "Hyundai", price: "৳ 65,00,000", image: "https://images.unsplash.com/photo-1662453549641-3607068579d4?q=80&w=1000&auto=format", desc: "Retro-futuristic design with ultra-fast charging capabilities.", range: "480 km", accel: "5.1s", power: "320 hp", drive: "AWD" },
+            { name: "Tesla Model 3", brand: "Tesla", price: "৳ 65,00,000", image: "https://images.unsplash.com/photo-1536700503339-1e4b06520771?q=80&w=1000&auto=format", desc: "Compact performance electric sedan with unmatched tech.", range: "507 km", accel: "3.1s", power: "510 hp", drive: "AWD" },
+            { name: "BMW i4 M50", brand: "BMW", price: "৳ 98,00,000", image: "https://images.unsplash.com/photo-1634045543725-70375f10b37f?q=80&w=1000&auto=format", desc: "First electric car from BMW's M division. Thrilling dynamics.", range: "510 km", accel: "3.9s", power: "536 hp", drive: "AWD" },
+            { name: "Mercedes EQE SUV", brand: "Mercedes", price: "৳ 1,65,00,000", image: "https://images.unsplash.com/photo-1704285834887-57551e185934?q=80&w=1000&auto=format", desc: "Mid-size luxury EV SUV with plush interior and advanced tech.", range: "550 km", accel: "4.7s", power: "402 hp", drive: "AWD" },
+            { name: "Tesla Model S Plaid", brand: "Tesla", price: "৳ 1,75,00,000", image: "https://images.unsplash.com/photo-1617788130764-3f10b5f1f219?q=80&w=1000&auto=format", desc: "The fastest accelerating car in production today.", range: "652 km", accel: "1.99s", power: "1020 hp", drive: "Tri Motor" },
+            { name: "BYD Sealion 7", brand: "BYD", price: "৳ 75,00,000", image: "https://images.unsplash.com/photo-1725883074479-7a57a0701967?q=80&w=1000&auto=format", desc: "New premium electric SUV offering space and performance.", range: "550 km", accel: "4.5s", power: "523 hp", drive: "AWD" },
+            { name: "Audi Q8 e-tron", brand: "Audi", price: "৳ 1,35,00,000", image: "https://images.unsplash.com/photo-1541443131876-44b03de101c5?q=80&w=1000&auto=format", desc: "Audi's flagship electric SUV focusing on pure comfort.", range: "500 km", accel: "5.6s", power: "402 hp", drive: "AWD" },
+            { name: "Porsche Macan Electric", brand: "Porsche", price: "৳ 1,45,00,000", image: "https://images.unsplash.com/photo-1711311100345-3f309d435532?q=80&w=1000&auto=format", desc: "The legendary Macan goes fully electric without losing soul.", range: "591 km", accel: "5.1s", power: "402 hp", drive: "AWD" },
+            { name: "BMW i7 xDrive60", brand: "BMW", price: "৳ 2,10,00,000", image: "https://images.unsplash.com/photo-1669022645327-0433221b0e00?q=80&w=1000&auto=format", desc: "Ultimate luxury electric limousine with theater screen.", range: "625 km", accel: "4.7s", power: "536 hp", drive: "AWD" }
+        ];
+
+        // Render function
+        function renderCars(filteredCars) {
+            const grid = document.getElementById('car-grid');
+            grid.innerHTML = '';
+            filteredCars.forEach(car => {
+                const carDiv = document.createElement('div');
+                carDiv.className = 'glass rounded-3xl overflow-hidden cursor-pointer fade-up';
+                carDiv.onclick = () => showCarDetail(car);
+                carDiv.innerHTML = `
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="${car.image}" class="car-img w-full h-full object-cover" alt="${car.name}">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl md:text-3xl font-semibold mb-2">${car.name}</h3>
+                        <p class="text-[var(--primary)] text-lg md:text-xl font-medium mb-4">${car.brand}</p>
+                        <p class="text-2xl md:text-3xl font-bold">${car.price}</p>
+                    </div>
+                `;
+                grid.appendChild(carDiv);
+                observer.observe(carDiv);
+            });
+        }
+
+        // Filter function
+        function filterBrand(brand) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-[var(--primary)]', 'text-black');
+                if (btn.textContent.trim() === (brand === 'all' ? 'All Models' : brand)) {
+                    btn.classList.add('active', 'bg-[var(--primary)]', 'text-black');
+                }
+            });
+
+            const filtered = brand === 'all' ? cars : cars.filter(c => c.brand === brand);
+            renderCars(filtered);
+        }
+
+        // Modal functions
+        window.showCarDetail = function(car) {
+            document.getElementById('modal-title').textContent = car.name;
+            document.getElementById('modal-brand').textContent = car.brand;
+            document.getElementById('modal-price').textContent = car.price;
+            document.getElementById('modal-image').src = car.image;
+            document.getElementById('modal-desc').textContent = car.desc;
+            document.getElementById('modal-specs').innerHTML = `
+                <div class="glass p-5 rounded-2xl text-center"><strong>Range</strong><br>${car.range}</div>
+                <div class="glass p-5 rounded-2xl text-center"><strong>0-100 km/h</strong><br>${car.accel}</div>
+                <div class="glass p-5 rounded-2xl text-center"><strong>Power</strong><br>${car.power}</div>
+                <div class="glass p-5 rounded-2xl text-center"><strong>Drive</strong><br>${car.drive}</div>
+            `;
+            document.getElementById('car-modal').classList.remove('hidden');
+            document.getElementById('car-modal').classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when modal open
+        };
+
+        window.closeModal = function() {
+            document.getElementById('car-modal').classList.add('hidden');
+            document.getElementById('car-modal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        };
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('car-modal')) {
+                closeModal();
+            }
+        }
+
+        // Book test drive
+        window.bookTestDrive = function() {
+            const name = prompt("আপনার নাম দিন:");
+            if (name) {
+                alert(`ধন্যবাদ ${name}! আমাদের টিম খুব শীঘ্রই যোগাযোগ করবে টেস্ট ড্রাইভের জন্য। 🚗⚡`);
+            }
+        };
+
+        // Initial render
+        filterBrand('all');
+    </script>
+</body>
+</html>
